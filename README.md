@@ -1,51 +1,121 @@
-# SyllabFlow
+# 🎓 SyllabFlow
 
-**SyllabFlow** is an AI-powered academic tracker that turns your university syllabus PDFs into structured unit/topic/sub-topic trackers, personalized study roadmaps, curated learning resources, and downloadable exam-ready study notes with rendered math.
+### Your AI-Powered Academic Companion
 
-All data is stored locally in a relational SQLite database (`data/syllabflow.db`) using Node.js 22's built-in `node:sqlite` module — no external database setup required.
+**Turn your university syllabus into a smarter study plan.**
 
----
+SyllabFlow is an AI-powered academic tracker that transforms university syllabus PDFs into structured unit, topic, and sub-topic trackers, personalized study roadmaps, curated learning resources, and downloadable exam-ready study notes with beautifully rendered mathematics.
 
-## Features
-
-- **5-Step Onboarding Wizard** — Configures your profile, study goals, dashboard layout, theme/accent, AI provider/model, and initial subjects with zero dummy data.
-- **Automatic Syllabus Import (PDF / TXT / MD / Manual)** — Upload single or multi-subject syllabus PDFs (`pdfjs-dist`), extract units, topics, and verbatim sub-topics automatically, or add/edit subjects manually.
-- **Live LLM Model Discovery** — Automatically fetches available models (no hardcoded model lists) from:
-  - **Google Gemini**, **OpenAI**, **Anthropic Claude**, **Groq**, **OpenRouter**, **Ollama (local)**
-  - **Smart Local Analyzer** — free, offline deterministic fallback that works with zero API keys.
-- **Progress & Sub-Topic Analytics** — Tracks completion in **`% completed`** across overall, subject, unit, topic, and sub-topic levels with configurable dashboard widgets, pace status, upcoming exams, and study focus timer (`+15m` / `+30m` quick logs).
-- **Personalized Study Roadmap** — Generates week-by-week study plans based on available weeks and weekly study hours.
-- **Dual-Tab Resource Library** — Browse **My Subjects & Syllabus** resources or **General Resources**, including curated courses, docs, YouTube videos, and playlists.
-- **AI Note Maker & PDF / Markdown Export** — Generate unit-wise, selected-unit, or full-subject notes using 4 specialized prompt modes:
-  - **Detailed Study Guide** (in-depth explanations, derivations, edge cases)
-  - **Concise Notes** (crisp definitions, key points, worked examples)
-  - **Exam Cheat Sheet** (ultra-compact last-minute recall)
-  - **Exam Q&A / Viva** (1–15 mark questions, numericals, output traps & viva bank)
-  - Supports optional custom addon instructions, iterative improvement feedback, saved SQLite note history, **KaTeX math rendering** in the live preview, nested lists, automatic unit-heading deduplication, prose-math cleanup, and downloadable **PDF (`jsPDF`)** / **`.md`** files.
-- **Ease of Use** — History API routing (`/`, `/subjects`, `/subjects/:id`, `/analyzer`, `/notes`, `/roadmap`, `/resources`, `/settings`) that preserves the active page on reload, `Ctrl+K` / `Cmd+K` Command Palette, toast notifications, and light/dark mode with 6 accent themes.
+All your academic data is stored locally in a relational **SQLite database**, powered by Node.js 22's built-in `node:sqlite` module. No external database setup required!
 
 ---
 
-## Tech Stack
+## ✨ Features
+
+### 🚀 Smart Onboarding
+- **5-Step Onboarding Wizard** to configure your profile, study goals, dashboard layout, themes, AI provider/model, and initial subjects.
+- Clean setup experience with zero dummy data.
+
+### 📚 Intelligent Syllabus Management
+- Import syllabi from **PDF, TXT, Markdown, or manual entry**.
+- Automatically extract units, topics, and verbatim sub-topics from single or multi-subject PDFs using `pdfjs-dist`.
+- Add, edit, and organize subjects manually.
+
+### 🤖 AI Model Integration
+- **Live LLM Model Discovery** — Automatically fetches available models without relying on hardcoded model lists.
+- Supports multiple AI providers:
+  - Google Gemini
+  - OpenAI
+  - Anthropic Claude
+  - Groq
+  - OpenRouter
+  - Ollama (Local LLMs)
+- **Smart Local Analyzer** — Free, offline, deterministic fallback that works without API keys.
+
+### 📊 Academic Progress Tracking
+- Track completion percentages across:
+  - Overall academic progress
+  - Individual subjects
+  - Units
+  - Topics
+  - Sub-topics
+- Customizable dashboard widgets.
+- Study pace indicators and upcoming exam tracking.
+- Built-in study focus timer with `+15m` and `+30m` quick logs.
+
+### 🗓️ Personalized Study Roadmaps
+- Generate week-by-week study plans.
+- Customize roadmaps based on available weeks and weekly study hours.
+- Organize your academic preparation more effectively.
+
+### 🔎 Curated Learning Resources
+- **My Subjects & Syllabus** — Resources tailored to your subjects.
+- **General Resources** — Explore additional learning materials.
+- Discover curated courses, documentation, YouTube videos, and playlists.
+
+### 📝 AI Note Maker
+
+Generate exam-ready notes at the unit, selected-unit, or full-subject level.
+
+Choose from four specialized note-generation modes:
+
+| Mode | Description |
+|---|---|
+| 📖 Detailed Study Guide | In-depth explanations, step-by-step derivations, and edge cases |
+| ⚡ Concise Notes | Crisp definitions, key takeaways, and worked examples |
+| 🎯 Exam Cheat Sheet | Ultra-compact revision points, syntax, and comparisons |
+| 🎤 Exam Q&A / Viva | 1–15 mark questions, numericals, output traps, and viva questions |
+
+**Additional capabilities:**
+- Custom addon instructions.
+- Iterative improvement through feedback.
+- Saved note-generation history in SQLite.
+- KaTeX-powered mathematical rendering.
+- Nested list support.
+- Automatic unit-heading deduplication.
+- Prose-math cleanup.
+- Downloadable PDF (`jsPDF`) and Markdown (`.md`) exports.
+
+### 🎨 Modern User Experience
+- Light and dark themes.
+- 6 customizable accent themes.
+- History API routing with page persistence on reload.
+- `Ctrl + K` / `Cmd + K` Command Palette.
+- Toast notifications.
+- Clean and intuitive navigation.
+
+---
+
+## 🛠️ Tech Stack
+
+SyllabFlow is built using modern web technologies.
 
 | Layer | Technologies |
-| --- | --- |
-| Frontend | React 19, TypeScript, Vite 6, Tailwind CSS v4, Recharts, Lucide Icons |
-| Math & PDF | KaTeX (`katex`), `pdfjs-dist`, `jspdf` |
-| Validation | Zod |
-| Backend | Express 5, TypeScript |
-| Database | Node.js 22 built-in `node:sqlite` (`DatabaseSync`, WAL mode) |
-| Testing | Vitest |
+|---|---|
+| 🎨 Frontend | React 19, TypeScript, Vite 6 |
+| 💅 Styling | Tailwind CSS v4 |
+| 📈 Charts | Recharts |
+| 🎭 Icons | Lucide Icons |
+| 🧮 Math Rendering | KaTeX |
+| 📄 PDF Processing | pdfjs-dist, jsPDF |
+| 🧩 Validation | Zod |
+| ⚙️ Backend | Express 5, TypeScript |
+| 🗄️ Database | Node.js 22 built-in SQLite |
+| 🧪 Testing | Vitest |
 
 ---
 
-## Prerequisites
+## 📋 Prerequisites
 
-- **Node.js 22+** (required for built-in `node:sqlite`)
-- **npm 10+**
-- *(Optional)* An API key for Gemini, OpenAI, Anthropic, Groq, or OpenRouter — or a running local [Ollama](https://ollama.com/) instance. You can also use **Smart Local Analyzer** completely offline.
+Before installing SyllabFlow, make sure you have:
 
-Check your versions:
+- **Node.js 22+** (required for built-in `node:sqlite`).
+- **npm 10+**.
+- An optional API key for Gemini, OpenAI, Anthropic, Groq, or OpenRouter, or a running Ollama instance.
+
+> 💡 **No API key? No problem!** You can use the Smart Local Analyzer completely offline.
+
+### Check Your Versions
 
 ```bash
 node -v
@@ -54,29 +124,38 @@ npm -v
 
 ---
 
-## Installation
+## 📥 Installation
 
-### 1. Clone the repository & install dependencies
+### 1️⃣ Clone the Repository
 
 ```bash
 git clone <your-repo-url>
 cd syllabflow
+```
+
+### 2️⃣ Install Dependencies
+
+```bash
 npm install
 ```
 
-### 2. *(Optional)* Configure environment variables
+### 3️⃣ Configure Environment Variables (Optional)
 
-Copy `.env.example` to `.env` if you want to provide server-side API keys or change the default port. You can also enter API keys directly inside the app's **Settings** page or onboarding wizard.
+Copy `.env.example` to `.env` if you want to configure server-side API keys or change the default port.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
 
 ```bash
-# Windows PowerShell
-Copy-Item .env.example .env
-
-# macOS / Linux
 cp .env.example .env
 ```
 
-Available variables in `.env.example`:
+### Available Environment Variables
 
 ```env
 GEMINI_API_KEY=
@@ -88,85 +167,149 @@ OLLAMA_BASE_URL=http://localhost:11434
 PORT=4173
 ```
 
-> **Note:** Never commit your `.env` file or real API keys.
+> 🔒 **Security Notice:** Never commit your `.env` file or expose your real API keys publicly.
+
+You can also configure API keys directly through the application's Settings page or onboarding wizard.
 
 ---
 
-## Running the App
+## ▶️ Running the Application
 
-### Option A: One-Click Launcher (Windows)
+SyllabFlow offers three ways to launch the application.
 
-Double-click [`start-syllabflow.cmd`](./start-syllabflow.cmd) — it automatically:
-1. Installs `node_modules` if missing
-2. Builds the frontend and server if `dist/` or `dist-server/` is missing
-3. Starts the SQLite server on `http://localhost:4173` (or opens the browser if already running)
+### 🪟 Option A: One-Click Launcher (Windows)
 
-To force a clean rebuild before launching:
+Simply double-click:
+
+```cmd
+start-syllabflow.cmd
+```
+
+The launcher automatically:
+
+1. Installs `node_modules` if missing.
+2. Builds the frontend and server if `dist/` or `dist-server/` is missing.
+3. Starts the SQLite server at `http://localhost:4173`, or opens the browser if already running.
+
+**Force a clean rebuild:**
 
 ```cmd
 start-syllabflow.cmd rebuild
 ```
 
-### Option B: Development Mode (with HMR)
+### ⚡ Option B: Development Mode
 
-Runs Vite and the API middleware in a single process on `http://localhost:5173`:
+Run Vite and the API middleware in a single process with Hot Module Replacement (HMR).
 
 ```bash
 npm run dev
 ```
 
-### Option C: Production Mode
+🌐 Development URL: `http://localhost:5173`
 
-Builds both frontend (`dist/`) and server (`dist-server/`), then runs on `http://localhost:4173`:
+### 🚀 Option C: Production Mode
+
+Build both the frontend and backend:
 
 ```bash
 npm run build
+```
+
+Start the production server:
+
+```bash
 npm start
 ```
 
+🌐 Production URL: `http://localhost:4173`
+
 ---
 
-## Available Scripts
+## 📜 Available Scripts
 
 | Command | Description |
-| --- | --- |
-| `npm run dev` | Start Vite dev server with integrated API middleware (port `5173`) |
-| `npm run build` | Build frontend (`vite build`) and compile server (`tsc -p tsconfig.server.json`) |
-| `npm start` | Start production Express + SQLite server (port `4173` by default) |
-| `npm run typecheck` | Run TypeScript type checks for both app and server |
-| `npm test` | Run Vitest unit test suite once |
+|---|---|
+| `npm run dev` | Start the development server with HMR |
+| `npm run build` | Build frontend and compile the server |
+| `npm start` | Start the production Express + SQLite server |
+| `npm run typecheck` | Run TypeScript checks for frontend and backend |
+| `npm test` | Run the Vitest test suite |
 | `npm run test:watch` | Run Vitest in watch mode |
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 syllabflow/
-├── server/
-│   ├── index.ts            # Production Express server & static SPA hosting
-│   ├── api-handler.ts      # REST endpoints (/api/health, /api/state, /api/models, /api/analyze, /api/notes, /api/resources)
-│   ├── db.ts               # Relational SQLite database manager (data/syllabflow.db)
-│   ├── llm-providers.ts    # Live model fetching & LLM completion adapters
-│   └── note-prompts.ts     # 4 specialized AI note generation prompts
-├── src/
-│   ├── components/         # Dashboard, Subject, Onboarding, Analyzer, Notes, Roadmap, Resources, Settings, Layout, UI
-│   ├── hooks/              # Global academic state store synced with SQLite
-│   ├── lib/                # Local syllabus parser, roadmap, progress, resources, routing, notes/math/PDF helpers
-│   ├── types/              # Shared TypeScript interfaces
-│   └── __tests__/          # Vitest test suites
-├── data/                   # Local SQLite database (syllabflow.db, created automatically)
-├── start-syllabflow.cmd    # One-click Windows launcher
-├── .env.example            # Optional environment variables template
-└── package.json
+│
+├── 📂 server/
+│   ├── index.ts             # Production Express server & SPA hosting
+│   ├── api-handler.ts       # REST API endpoints
+│   ├── db.ts                # SQLite database manager
+│   ├── llm-providers.ts     # LLM provider adapters & model discovery
+│   └── note-prompts.ts      # Specialized AI note-generation prompts
+│
+├── 📂 src/
+│   ├── components/          # Dashboard, Subjects, Notes, Roadmap, UI
+│   ├── hooks/               # Global academic state management
+│   ├── lib/                 # Syllabus parser, roadmap, resources, PDF helpers
+│   ├── types/               # Shared TypeScript interfaces
+│   └── __tests__/           # Unit tests
+│
+├── 📂 data/                 # Local SQLite database
+│   └── syllabflow.db
+│
+├── 📄 start-syllabflow.cmd  # One-click Windows launcher
+├── 📄 .env.example          # Environment configuration template
+└── 📄 package.json          # Dependencies and scripts
 ```
 
 ---
 
-## Troubleshooting
+## 🧰 Troubleshooting
 
-- **`node:sqlite` not found**: Upgrade to **Node.js 22+**.
-- **UI looks outdated after a rebuild**: Press **`Ctrl+Shift+R`** to hard-refresh the tab. The server sends `Cache-Control: no-store` for `index.html` so normal reloads also pick up the latest bundle.
-- **No LLM API key yet**: Select **Smart Local Analyzer** during onboarding or in Settings to parse syllabi and generate structured notes offline.
-- **Using Ollama locally**: Ensure Ollama is running (`http://localhost:11434` by default) and pull at least one model so SyllabFlow can auto-discover it.
-- **Resetting local data**: Use the reset option in **Settings**, or stop the server and remove `data/syllabflow.db`.
+| Issue | Solution |
+|---|---|
+| `node:sqlite` not found | Upgrade to Node.js 22 or later. |
+| UI looks outdated after rebuilding | Press `Ctrl + Shift + R` to hard-refresh the browser. |
+| No LLM API key available | Select Smart Local Analyzer during onboarding or in Settings. |
+| Ollama models not appearing | Ensure Ollama is running at `http://localhost:11434` and at least one model is installed. |
+| Want to reset local data? | Use the reset option in Settings, or stop the server and remove `data/syllabflow.db`. |
+
+---
+
+## 🔐 Privacy & Data Storage
+
+- Academic data is stored locally in SQLite.
+- No external database server is required.
+- AI integrations can be configured using your preferred provider.
+- The Smart Local Analyzer provides an offline fallback without API keys.
+
+> ⚠️ When using third-party AI providers, information sent to those providers is subject to their respective privacy policies.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the [`LICENSE`](./LICENSE) file for details.
+
+---
+
+## 💡 About SyllabFlow
+
+SyllabFlow aims to make university preparation more organized, accessible, and intelligent.
+
+From importing your syllabus to tracking your progress and generating exam-ready notes, everything you need to manage your academic journey is brought together in one place.
+
+**Study smarter. Stay organized. Flow through your syllabus.** 🎓
+
+---
+
+<p align="center">
+  <strong>Made with ❤️ for students, by students.</strong>
+  <br />
+  <sub>© 2026 SyllabFlow</sub>
+</p>
